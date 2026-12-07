@@ -12,9 +12,7 @@ import {
   X,
   Sparkles,
   ArrowRight,
-  ShieldCheck,
   Cpu,
-  Layout,
   Terminal,
   FolderGit2
 } from 'lucide-react';

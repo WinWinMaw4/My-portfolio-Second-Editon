@@ -14,8 +14,16 @@ import {
   ArrowRight,
   Cpu,
   Terminal,
-  FolderGit2
+  FolderGit2,
+  Bot,
+  Send,
+  Loader2
 } from 'lucide-react';
+
+interface ChatMessage {
+  role: 'user' | 'assistant';
+  text: string;
+}
 
 interface ProjectItem {
   id: number;
@@ -35,6 +43,16 @@ interface ProjectItem {
 export default function Portfolio() {
   const [selectedProject, setSelectedProject] = useState<ProjectItem | null>(null);
   const [activeTab, setActiveTab] = useState<string>('All');
+  const [isChatOpen, setIsChatOpen] = useState(false);
+  const [chatInput, setChatInput] = useState('');
+  const [chatMessages, setChatMessages] = useState<ChatMessage[]>([
+    {
+      role: 'assistant',
+      text: "Hi! I'm Win Win Maw's AI assistant. Ask me about her experience, skills, or projects."
+    }
+  ]);
+  const [conversationHistory, setConversationHistory] = useState<ChatMessage[]>([]);
+  const [isSendingChat, setIsSendingChat] = useState(false);
 
   const skillCategories = [
     { 
@@ -175,6 +193,71 @@ Key Engineering & Leadership Highlights:
   const filteredProjects = activeTab === 'All' 
     ? projects 
     : projects.filter(p => p.category === activeTab);
+
+  const handleSendChatMessage = async (event: React.FormEvent<HTMLFormElement>) => {
+    event.preventDefault();
+    const userText = chatInput.trim();
+    if (!userText || isSendingChat) return;
+
+    setChatInput('');
+    setChatMessages((messages) => [...messages, { role: 'user', text: userText }]);
+    setIsSendingChat(true);
+
+    try {
+      const response = await fetch('/api/gemini', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          message: userText,
+          history: conversationHistory.slice(-8)
+        })
+      });
+      const result: { text?: string; error?: string } = await response.json();
+
+      if (!response.ok) {
+        setChatMessages((messages) => [
+          ...messages,
+          { role: 'assistant', text: result.error || 'The AI assistant could not respond.' }
+        ]);
+        return;
+      }
+      const responseText = result.text;
+      if (typeof responseText !== 'string' || !responseText.trim()) {
+        throw new Error('The AI assistant returned an empty response. Please try again.');
+      }
+
+      setChatMessages((messages) => [
+        ...messages,
+        { role: 'assistant', text: responseText }
+      ]);
+      setConversationHistory((history) => {
+        const nextHistory = [
+          ...history,
+          { role: 'user' as const, text: userText },
+          { role: 'assistant' as const, text: responseText }
+        ];
+
+        while (
+          nextHistory.length > 8 ||
+          nextHistory.reduce((total, entry) => total + entry.text.length, 0) > 8000
+        ) {
+          nextHistory.shift();
+        }
+
+        return nextHistory;
+      });
+    } catch (error) {
+      setChatMessages((messages) => [
+        ...messages,
+        {
+          role: 'assistant',
+          text: error instanceof Error ? error.message : 'The AI assistant is temporarily unavailable.'
+        }
+      ]);
+    } finally {
+      setIsSendingChat(false);
+    }
+  };
 
   return (
     <div className="min-h-screen bg-slate-950 text-slate-100 font-sans selection:bg-indigo-500 selection:text-white">
@@ -493,6 +576,83 @@ Key Engineering & Leadership Highlights:
             </div>
           </div>
         </div>
+      )}
+
+      {!isChatOpen && (
+        <button
+          type="button"
+          onClick={() => setIsChatOpen(true)}
+          className="fixed bottom-4 right-4 sm:bottom-6 sm:right-6 z-40 min-h-12 flex items-center gap-2 rounded-full bg-indigo-600 px-4 text-white shadow-lg transition hover:bg-indigo-500"
+          aria-label="Ask AI about Win Win Maw"
+        >
+          <Bot size={20} />
+          <span className="text-xs font-semibold">Ask AI About Me</span>
+        </button>
+      )}
+
+      {isChatOpen && (
+        <section
+          aria-label="AI chat about Win Win Maw"
+          className="fixed bottom-4 right-4 sm:bottom-6 sm:right-6 z-50 flex h-[min(34rem,80vh)] w-[calc(100vw-2rem)] flex-col overflow-hidden rounded-2xl border border-slate-700 bg-slate-900 shadow-2xl sm:w-96"
+        >
+          <header className="flex items-center justify-between border-b border-slate-700 bg-indigo-600 p-4 text-white">
+            <div className="flex items-center gap-2">
+              <Bot size={20} />
+              <div>
+                <h2 className="text-sm font-bold">Ask AI About Me</h2>
+                <p className="text-[10px] text-indigo-100">Win Win Maw Candidate AI</p>
+              </div>
+            </div>
+            <button
+              type="button"
+              onClick={() => setIsChatOpen(false)}
+              className="rounded-lg p-2 text-indigo-100 transition hover:bg-indigo-500 hover:text-white"
+              aria-label="Close AI chat"
+            >
+              <X size={18} />
+            </button>
+          </header>
+
+          <div className="flex-1 space-y-3 overflow-y-auto p-4 text-xs" aria-live="polite">
+            {chatMessages.map((message, index) => (
+              <div key={`${message.role}-${index}`} className={`flex ${message.role === 'user' ? 'justify-end' : 'justify-start'}`}>
+                <p className={`max-w-[85%] whitespace-pre-wrap rounded-2xl p-3 leading-relaxed ${
+                  message.role === 'user'
+                    ? 'rounded-br-none bg-indigo-600 text-white'
+                    : 'rounded-bl-none border border-slate-700 bg-slate-800 text-slate-200'
+                }`}>
+                  {message.text}
+                </p>
+              </div>
+            ))}
+            {isSendingChat && (
+              <div className="flex items-center gap-2 text-slate-400" role="status">
+                <Loader2 size={14} className="animate-spin text-indigo-400" />
+                <span>Thinking...</span>
+              </div>
+            )}
+          </div>
+
+          <form onSubmit={handleSendChatMessage} className="flex gap-2 border-t border-slate-700 p-3">
+            <input
+              type="text"
+              value={chatInput}
+              onChange={(event) => setChatInput(event.target.value)}
+              maxLength={6000}
+              placeholder="Ask about skills, projects, experience, or paste a role description..."
+              aria-label="Your message"
+              className="min-w-0 flex-1 rounded-xl border border-slate-700 bg-slate-950 px-3 py-2 text-xs text-white placeholder:text-slate-500 focus:border-indigo-500 focus:outline-none"
+            />
+            <button
+              type="submit"
+              disabled={!chatInput.trim() || isSendingChat}
+              className="rounded-xl bg-indigo-600 p-2 text-white transition hover:bg-indigo-500 disabled:cursor-not-allowed disabled:opacity-50"
+              aria-label="Send message"
+            >
+              <Send size={16} />
+            </button>
+          </form>
+        </section>
       )}
 
       {/* Footer */}
