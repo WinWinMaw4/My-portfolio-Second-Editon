@@ -20,6 +20,16 @@ You can start editing the page by modifying `app/page.tsx`. The page auto-update
 
 This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
 
+## AI portfolio chat
+
+The portfolio chat uses the Gemini API from a server-side Route Handler. Create a `.env.local` file in the project root and add your newly rotated key:
+
+```env
+GEMINI_API_KEY=your_gemini_api_key
+```
+
+Restart the development server after adding the key. Keep the key server-only (do not use a `NEXT_PUBLIC_` prefix), and do not commit `.env.local`.
+
 ## Learn More
 
 To learn more about Next.js, take a look at the following resources:
