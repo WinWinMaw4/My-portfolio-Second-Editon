@@ -320,13 +320,13 @@ Key Engineering & Leadership Highlights:
   };
 
   return (
-    <div data-palette={palette} className="min-h-screen bg-slate-950 text-slate-100 font-sans selection:bg-indigo-500 selection:text-white">
+    <div data-palette={palette} className="portfolio-shell min-h-screen bg-slate-950 text-slate-100 font-sans selection:bg-indigo-500 selection:text-white">
       
       {/* Mobile-First Navigation Header */}
-      <nav className="border-b border-slate-800/80 bg-slate-900/90 backdrop-blur-md sticky top-0 z-50">
+      <nav className="portfolio-nav border-b border-slate-800/80 bg-slate-900/90 backdrop-blur-md sticky top-0 z-50">
         <div className="max-w-6xl mx-auto px-4 sm:px-6 h-14 sm:h-16 flex items-center justify-between">
           <div className="flex items-center gap-2.5">
-            <span className="h-2.5 w-2.5 rounded-full bg-emerald-500 animate-pulse"></span>
+            <span className="brand-mark h-8 w-8 rounded-xl bg-indigo-500/15 text-indigo-300 grid place-items-center text-xs font-black tracking-tight">WW</span>
             <span className="text-base sm:text-lg font-bold tracking-tight text-white">Win Win Maw</span>
           </div>
           
@@ -375,60 +375,66 @@ Key Engineering & Leadership Highlights:
       </nav>
 
       {/* Hero Section */}
-      <header id="about" data-reveal className="max-w-6xl mx-auto px-4 sm:px-6 pt-10 sm:pt-20 pb-12 border-b border-slate-800/60">
-        <div className="inline-flex items-center gap-2 px-3 py-1.5 bg-indigo-500/10 text-indigo-400 rounded-full text-xs font-semibold mb-6 border border-indigo-500/20 leading-tight">
-          <Sparkles size={14} className="shrink-0" /> 
-          <span>Open for International Remote & Relocation Roles</span>
-        </div>
-        
-        <div className="grid items-center gap-6 md:grid-cols-[minmax(0,1fr)_220px] md:gap-10">
-          <div className="order-2 md:order-1">
-            <h1 className="text-3xl sm:text-5xl md:text-6xl font-extrabold tracking-tight text-white mb-4 sm:mb-6">
-              Win Win Maw <br />
-              <span className={`text-transparent bg-clip-text bg-gradient-to-r ${paletteGradients[palette]}`}>
-                Lead Developer, Architect & Project Lead
-              </span>
-            </h1>
+      <header id="about" data-reveal className="portfolio-hero max-w-6xl mx-auto px-5 sm:px-8 py-8 sm:py-12 mt-6 sm:mt-10">
+        <div className="hero-intro grid items-center gap-7 lg:grid-cols-[minmax(0,1fr)_280px] lg:gap-12">
+          <div className="order-2 lg:order-1">
+            <div className="inline-flex items-center gap-2 px-3 py-1.5 bg-indigo-500/10 text-indigo-300 rounded-full text-xs font-semibold mb-6 border border-indigo-500/20 leading-tight">
+              <Sparkles size={14} className="shrink-0" />
+              <span>Open to remote roles & relocation</span>
+            </div>
 
-            <p className="text-base sm:text-xl text-slate-300 font-normal max-w-3xl leading-relaxed mb-10">
-              6 years of industrial software engineering experience spanning hands-on full-stack development (Next.js, React, Node, Laravel), Figma UI/UX design, AWS cloud deployments, end-to-end manual QA, and engineering team leadership.
+            <p className="mb-3 text-[11px] font-semibold uppercase tracking-[0.24em] text-slate-400">
+              Software engineering · Product delivery · Team leadership
+            </p>
+            <h1 className="text-4xl sm:text-6xl md:text-7xl font-extrabold tracking-tight text-white mb-5">
+              Win Win Maw<span className="text-indigo-400">.</span>
+            </h1>
+            <p className={`mb-5 text-xl sm:text-2xl font-semibold tracking-tight text-transparent bg-clip-text bg-gradient-to-r ${paletteGradients[palette]}`}>
+              Senior Frontend Developer & Technical Project Lead
+            </p>
+            <p className="text-base sm:text-lg text-slate-300 font-normal max-w-2xl leading-relaxed mb-4">
+              I lead the delivery of web and mobile products, from frontend architecture and UI/UX through team coordination, QA, and release. My work spans real estate, education, and fintech, using React, Next.js, TypeScript, and Node.js.
             </p>
           </div>
 
-          <div className={`order-1 mx-auto rounded-full bg-gradient-to-br ${paletteGradients[palette]} p-1 shadow-xl shadow-indigo-950/30 md:order-2 md:mx-0`}>
+          <div className={`hero-portrait order-1 mx-auto rounded-[2rem] bg-gradient-to-br ${paletteGradients[palette]} p-1 lg:order-2 lg:mx-0`}>
             <Image
               src="/myimages/photo_2026-12-09%2022.57.57.jpeg"
               alt="Win Win Maw"
               width={691}
               height={691}
               priority
-              className="h-28 w-28 rounded-full object-cover ring-4 ring-slate-950 sm:h-36 sm:w-36 md:h-52 md:w-52"
+              className="h-40 w-40 rounded-[1.8rem] object-cover object-center ring-4 ring-slate-950 sm:h-48 sm:w-48 lg:h-64 lg:w-64"
             />
+            <div className="portrait-caption">
+              <span className="h-2 w-2 rounded-full bg-emerald-400" aria-hidden="true" />
+              <span>Open to opportunities</span>
+            </div>
           </div>
         </div>
 
         {/* Quick Highlights Grid - Single column on small mobile, 2 cols on mobile, 4 on desktop */}
         <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4 mb-8 sm:mb-10">
-          <div className="p-3.5 sm:p-4 bg-slate-900/60 rounded-xl border border-slate-800">
+          <div className="stat-card p-3.5 sm:p-4 bg-slate-900/60 rounded-xl border border-slate-800">
             <div className="text-xl sm:text-2xl font-bold text-indigo-400">6+ Years</div>
-            <div className="text-xs text-slate-400 mt-0.5">Industrial Tech Experience</div>
+            <div className="text-xs text-slate-400 mt-0.5">IT Experience</div>
           </div>
-          <div className="p-3.5 sm:p-4 bg-slate-900/60 rounded-xl border border-slate-800">
+          <div className="stat-card p-3.5 sm:p-4 bg-slate-900/60 rounded-xl border border-slate-800">
             <div className="text-xl sm:text-2xl font-bold text-teal-400">Next.js & React</div>
             <div className="text-xs text-slate-400 mt-0.5">Primary Technical Focus</div>
           </div>
-          <div className="p-3.5 sm:p-4 bg-slate-900/60 rounded-xl border border-slate-800">
+          <div className="stat-card p-3.5 sm:p-4 bg-slate-900/60 rounded-xl border border-slate-800">
             <div className="text-xl sm:text-2xl font-bold text-sky-400">Lead & Mentor</div>
             <div className="text-xs text-slate-400 mt-0.5">Team Leadership & QA Lead</div>
           </div>
-          <div className="p-3.5 sm:p-4 bg-slate-900/60 rounded-xl border border-slate-800">
+          <div className="stat-card p-3.5 sm:p-4 bg-slate-900/60 rounded-xl border border-slate-800">
             <div className="text-xl sm:text-2xl font-bold text-indigo-400">AWS & Edge</div>
             <div className="text-xs text-slate-400 mt-0.5">S3, EC2, Lambda@Edge</div>
           </div>
         </div>
 
         {/* Mobile-First Full Width Action Buttons */}
-        <div className="flex flex-col sm:flex-row gap-3 sm:items-center">
+        <div className="hero-actions flex flex-col sm:flex-row gap-3 sm:items-center">
           <a 
             href="https://linkedin.com/in/winwinmaw01" 
             target="_blank" 
@@ -572,7 +578,7 @@ Key Engineering & Leadership Highlights:
             {filteredProjects.map((project) => (
               <div 
                 key={project.id} 
-                className="group bg-slate-900/60 rounded-xl border border-slate-800/80 hover:border-indigo-500/50 transition duration-300 p-5 sm:p-6 flex flex-col justify-between"
+                className="project-card group bg-slate-900/60 rounded-xl border border-slate-800/80 hover:border-indigo-500/50 transition duration-300 p-5 sm:p-6 flex flex-col justify-between"
               >
                 <div>
                   <div className="flex justify-between items-start gap-2 mb-2">
@@ -630,7 +636,7 @@ Key Engineering & Leadership Highlights:
 
           <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6">
             {skillCategories.map((group) => (
-              <div key={group.category} className="p-4 sm:p-5 bg-slate-900/40 rounded-xl border border-slate-800/80">
+              <div key={group.category} className="skill-card p-4 sm:p-5 bg-slate-900/40 rounded-xl border border-slate-800/80">
                 <h3 className="text-xs font-semibold text-indigo-400 uppercase tracking-wider mb-3 sm:mb-4">{group.category}</h3>
                 <ul className="space-y-2">
                   {group.items.map((item) => (
@@ -648,10 +654,10 @@ Key Engineering & Leadership Highlights:
         {/* Education & Language Certifications */}
         <section data-reveal>
           <h2 className="text-xl sm:text-2xl font-bold text-white mb-6 border-b border-slate-800 pb-3">
-            Education & International Credentials
+            Education & Professional Credentials
           </h2>
-          <div className="grid md:grid-cols-2 gap-4 sm:gap-6">
-            <div className="p-5 sm:p-6 bg-slate-900/40 rounded-xl border border-slate-800">
+          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6">
+            <div className="credential-card p-5 sm:p-6 bg-slate-900/40 rounded-xl border border-slate-800">
               <Award className="text-indigo-400 mb-3" size={26} />
               <h3 className="text-base sm:text-lg font-bold text-white">Bachelor of Science (B.Sc), Computer Science</h3>
               <p className="text-slate-400 text-xs sm:text-sm mb-2">Dagon University • Dec 2016 – Mar 2024</p>
@@ -660,12 +666,21 @@ Key Engineering & Leadership Highlights:
               </p>
             </div>
 
-            <div className="p-5 sm:p-6 bg-slate-900/40 rounded-xl border border-slate-800">
+            <div className="credential-card p-5 sm:p-6 bg-slate-900/40 rounded-xl border border-slate-800">
               <Globe className="text-indigo-400 mb-3" size={26} />
               <h3 className="text-base sm:text-lg font-bold text-white">Diploma in English & Career Communication</h3>
               <p className="text-slate-400 text-xs sm:text-sm mb-2">SLD College • Nov 2024 – Mar 2026</p>
               <p className="text-slate-300 text-xs sm:text-sm leading-relaxed">
                 95% Project Performance, 90% Participation. Proficient in technical documentation and cross-border team collaboration.
+              </p>
+            </div>
+
+            <div className="credential-card p-5 sm:p-6 bg-slate-900/40 rounded-xl border border-slate-800">
+              <Terminal className="text-indigo-400 mb-3" size={26} />
+              <h3 className="text-base sm:text-lg font-bold text-white">Full-Stack Development & UI/UX Certification</h3>
+              <p className="text-slate-400 text-xs sm:text-sm mb-2">MMS IT Professional Institute • Dec 2020 – Dec 2024</p>
+              <p className="text-slate-300 text-xs sm:text-sm leading-relaxed">
+                Focused training in web design and full-stack development, including PHP and Laravel, React, TypeScript, and Three.js.
               </p>
             </div>
           </div>
