@@ -20,7 +20,8 @@ import {
   Send,
   Loader2,
   Mail,
-  Download
+  Download,
+  ChevronDown
 } from 'lucide-react';
 
 interface ChatMessage {
@@ -324,51 +325,60 @@ Key Engineering & Leadership Highlights:
       
       {/* Mobile-First Navigation Header */}
       <nav className="portfolio-nav border-b border-slate-800/80 bg-slate-900/90 backdrop-blur-md sticky top-0 z-50">
-        <div className="max-w-6xl mx-auto px-4 sm:px-6 h-14 sm:h-16 flex items-center justify-between">
+        <div className="max-w-6xl mx-auto px-4 sm:px-6 grid grid-cols-[1fr_auto] items-center gap-y-1 py-2 sm:flex sm:h-16 sm:justify-between sm:gap-0 sm:py-0">
           <div className="flex items-center gap-2.5">
             <span className="brand-mark h-8 w-8 rounded-xl bg-indigo-500/15 text-indigo-300 grid place-items-center text-xs font-black tracking-tight">WW</span>
             <span className="text-base sm:text-lg font-bold tracking-tight text-white">Win Win Maw</span>
           </div>
           
-          {/* Horizontal scrollable nav links for small screens */}
-          <div className="flex items-center gap-1 text-xs sm:text-sm font-medium overflow-x-auto no-scrollbar py-1">
-            {navigationItems.map(({ id, label }) => {
-              const isActive = activeSection === id;
+          <div className="contents sm:order-2 sm:flex sm:items-center sm:gap-2">
+            {/* Horizontal scrollable nav links for small screens */}
+            <div className="col-span-2 row-start-2 flex w-full items-center justify-between gap-1 overflow-x-auto no-scrollbar py-1 text-xs font-medium sm:w-auto sm:justify-start sm:text-sm">
+              {navigationItems.map(({ id, label }) => {
+                const isActive = activeSection === id;
 
-              return (
-                <a
-                  key={id}
-                  href={`#${id}`}
-                  aria-current={isActive ? 'location' : undefined}
-                  className={`inline-flex min-h-9 items-center gap-1.5 whitespace-nowrap rounded-lg px-2 py-1.5 transition ${
-                    isActive
-                      ? 'bg-indigo-500/10 text-indigo-300'
-                      : 'text-slate-400 hover:bg-slate-800/70 hover:text-indigo-400'
-                  }`}
-                >
-                  {isActive && <span className="h-1.5 w-1.5 rounded-full bg-indigo-400" aria-hidden="true" />}
-                  {label}
-                </a>
-              );
-            })}
-            <label className="flex items-center gap-2 whitespace-nowrap text-slate-400">
+                return (
+                  <a
+                    key={id}
+                    href={`#${id}`}
+                    aria-current={isActive ? 'location' : undefined}
+                    className={`inline-flex min-h-9 shrink-0 items-center gap-1.5 whitespace-nowrap rounded-lg px-2 py-1.5 transition ${
+                      isActive
+                        ? 'bg-indigo-500/10 text-indigo-300'
+                        : 'text-slate-400 hover:bg-slate-800/70 hover:text-indigo-400'
+                    }`}
+                  >
+                    {isActive && <span className="h-1.5 w-1.5 rounded-full bg-indigo-400" aria-hidden="true" />}
+                    {label}
+                  </a>
+                );
+              })}
+            </div>
+            <label className="col-start-2 row-start-1 flex items-center gap-2 whitespace-nowrap text-slate-400">
               <span className="sr-only">Color palette</span>
-              <select
-                aria-label="Color palette"
-                value={palette}
-                onChange={(event) => {
-                  const nextPalette = event.target.value;
-                  if (nextPalette === 'indigo' || nextPalette === 'emerald' || nextPalette === 'rose') {
-                    setPalette(nextPalette);
-                    window.localStorage.setItem('portfolio-palette', nextPalette);
-                  }
-                }}
-                className="min-h-9 rounded-lg border border-slate-700 bg-slate-900 px-2 text-xs text-slate-200 outline-none transition focus:border-indigo-400"
-              >
-                <option value="indigo">Indigo</option>
-                <option value="emerald">Emerald</option>
-                <option value="rose">Rose</option>
-              </select>
+              <span className="relative">
+                <select
+                  aria-label="Color palette"
+                  value={palette}
+                  onChange={(event) => {
+                    const nextPalette = event.target.value;
+                    if (nextPalette === 'indigo' || nextPalette === 'emerald' || nextPalette === 'rose') {
+                      setPalette(nextPalette);
+                      window.localStorage.setItem('portfolio-palette', nextPalette);
+                    }
+                  }}
+                  className="min-h-9 appearance-none rounded-lg border border-slate-700 bg-slate-900 py-1 pl-2 pr-8 text-xs text-slate-200 outline-none transition focus:border-indigo-400"
+                >
+                  <option value="indigo">Indigo</option>
+                  <option value="emerald">Emerald</option>
+                  <option value="rose">Rose</option>
+                </select>
+                <ChevronDown
+                  aria-hidden="true"
+                  className="pointer-events-none absolute right-2.5 top-1/2 -translate-y-1/2 text-slate-400"
+                  size={14}
+                />
+              </span>
             </label>
           </div>
         </div>
@@ -416,7 +426,7 @@ Key Engineering & Leadership Highlights:
         {/* Quick Highlights Grid - Single column on small mobile, 2 cols on mobile, 4 on desktop */}
         <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4 mb-8 sm:mb-10">
           <div className="stat-card p-3.5 sm:p-4 bg-slate-900/60 rounded-xl border border-slate-800">
-            <div className="text-xl sm:text-2xl font-bold text-indigo-400">6+ Years</div>
+            <div className="text-xl sm:text-2xl font-bold text-indigo-400">5+ Years</div>
             <div className="text-xs text-slate-400 mt-0.5">IT Experience</div>
           </div>
           <div className="stat-card p-3.5 sm:p-4 bg-slate-900/60 rounded-xl border border-slate-800">
