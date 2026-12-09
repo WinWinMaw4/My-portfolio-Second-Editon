@@ -15,6 +15,10 @@ const geistMono = Geist_Mono({
 export const metadata: Metadata = {
   metadataBase: new URL("https://winwinmaw.netlify.app"),
   title: "Win Win Maw | Full-Stack Developer & Project Lead",
+  icons: {
+    icon: "/favicon.ico",
+    apple: "/apple-touch-icon.png",
+  },
   description:
     "Explore Win Win Maw's portfolio of full-stack development, software architecture, UI/UX design, and engineering leadership work.",
   applicationName: "Win Win Maw Portfolio",
