@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { 
   GitBranch, 
   CheckCircle, 
@@ -17,7 +17,9 @@ import {
   FolderGit2,
   Bot,
   Send,
-  Loader2
+  Loader2,
+  Mail,
+  Download
 } from 'lucide-react';
 
 interface ChatMessage {
@@ -25,10 +27,12 @@ interface ChatMessage {
   text: string;
 }
 
+type PortfolioPalette = 'indigo' | 'emerald' | 'rose';
+
 interface ProjectItem {
   id: number;
   name: string;
-  category: 'Enterprise / CRM' | 'Real Estate & Maps' | 'E-Commerce / FinTech' | 'Live / Media';
+  category: 'Enterprise' | 'Real Estate' | 'Education' | 'FinTech';
   type: string;
   company: string;
   timeline: string;
@@ -40,7 +44,14 @@ interface ProjectItem {
   tags: string[];
 }
 
+const paletteGradients: Record<PortfolioPalette, string> = {
+  indigo: 'from-indigo-400 via-sky-400 to-teal-400',
+  emerald: 'from-emerald-400 via-teal-400 to-lime-400',
+  rose: 'from-rose-400 via-pink-400 to-fuchsia-400',
+};
+
 export default function Portfolio() {
+  const [palette, setPalette] = useState<PortfolioPalette>('indigo');
   const [selectedProject, setSelectedProject] = useState<ProjectItem | null>(null);
   const [activeTab, setActiveTab] = useState<string>('All');
   const [isChatOpen, setIsChatOpen] = useState(false);
@@ -53,6 +64,13 @@ export default function Portfolio() {
   ]);
   const [conversationHistory, setConversationHistory] = useState<ChatMessage[]>([]);
   const [isSendingChat, setIsSendingChat] = useState(false);
+
+  useEffect(() => {
+    const savedPalette = window.localStorage.getItem('portfolio-palette');
+    if (savedPalette === 'indigo' || savedPalette === 'emerald' || savedPalette === 'rose') {
+      setPalette(savedPalette);
+    }
+  }, []);
 
   const skillCategories = [
     { 
@@ -73,122 +91,106 @@ export default function Portfolio() {
     }
   ];
 
-  const projects: ProjectItem[] = [
-    {
-      id: 1,
-      name: "Enterprise Real Estate CRM Platform",
-      category: "Enterprise / CRM",
-      company: "Digital Insects Co.,Ltd",
-      timeline: "Jun 2025 – Present",
-      type: "Multi-Platform Enterprise Solution",
-      highlightMetric: "Dynamic Multi-Role Lead Assignment & Dynamic Pipeline",
-      shortDescription: "Architected a multi-platform CRM and mobile app featuring automated campaign segmentation, unified calendar operations, and public listing ingestion.",
-      longDescription: `Led end-to-end software architecture and solution engineering for a high-security real estate CRM system.
+
+const projects: ProjectItem[] = [
+  {
+    id: 1,
+    name: "Enterprise Real Estate CRM Platform",
+    category: "Enterprise",
+    company: "Digital Insects Co.,Ltd",
+    timeline: "Jun 2025 – Nov 2026",
+    type: "Multi-Platform Enterprise Solution",
+    highlightMetric: "Dynamic Multi-Role Lead Assignment & Dynamic Pipeline",
+    shortDescription: "Architected a multi-platform CRM and mobile app featuring automated campaign segmentation, unified calendar operations, and public listing ingestion.",
+    longDescription: `Led end-to-end software architecture and solution engineering for a high-security real estate CRM system.
 
 Key Engineering & Leadership Highlights:
-• Architected complex, multi-role lead assignment workflows across divisions with confidential room-level granular access controls.
-• Integrated dynamic public website listing synchronization and automated web-scraping pipelines for continuous market lead ingestion.
-• Built unified calendar scheduling modules handling appointment reminders and transport logistics tracking.
-• Directed end-to-end manual QA cycles and login event security auditing for system integrity.`,
-      role: "Lead Developer & System Architect",
-      tags: ["Next.js", "TypeScript", "Tailwind CSS", "Node.js", "AWS", "Figma"]
-    },
-    {
-      id: 2,
-      name: "New Home Realty & Dynamic Mapping Portal",
-      category: "Real Estate & Maps",
-      company: "Digital Insects Co.,Ltd",
-      timeline: "Jul 2024 – Nov 2025",
-      type: "High-Performance Property Search Engine",
-      link: "https://www.newhomerealty.com.mm/",
-      highlightMetric: "Lambda@Edge Masking & Server-Side Dynamic SSR",
-      shortDescription: "High-volume listing platform with live Google Maps integration, 360 virtual tours, and custom server-side rendering for bot dynamic masking.",
-      longDescription: `Engineered an advanced real estate discovery portal optimized for extreme SEO indexability and low latency map interactions.
+- Architected complex, multi-role lead assignment workflows across divisions with confidential room-level granular access controls.
+- Integrated dynamic public website listing synchronization and automated web-scraping pipelines for continuous market lead ingestion.
+- Built unified calendar scheduling modules handling appointment reminders and transport logistics tracking.
+- Directed end-to-end manual QA cycles and login event security auditing for system integrity.`,
+    role: "Lead Developer & System Architect",
+    tags: ["Next.js", "TypeScript", "Tailwind CSS", "Node.js", "AWS", "Figma"]
+  },
+  {
+    id: 2,
+    name: "OneEstate Property & Condominium Management System",
+    category: "Real Estate",
+    company: "Digital Insects Co.,Ltd",
+    timeline: "2026",
+    type: "Resident Portal & Automated Billing Platform",
+    highlightMetric: "Automated Monthly Billing & Facility Booking Engine",
+    shortDescription: "Comprehensive estate management system streamlining resident invoicing, automated payment reminders, and conflict-free facility bookings.",
+    longDescription: `Architected core operational and financial modules for a modern residential and estate management platform.
 
 Key Engineering & Leadership Highlights:
-• Overcame indexing limitations by implementing Lambda@Edge request masking, bot detection, and custom URL rewriting at the CloudFront edge.
-• Built synchronized split-screen map navigation with dynamic pin plotting using custom Google Maps overlays.
-• Embedded real-time financial tools including mortgage and property tax calculation engines.
-• Modeled multi-tiered relational database schemes allowing deep inheritance across categories and sub-property types.`,
-      role: "Senior Frontend Lead & Solutions Architect",
-      tags: ["React.js", "Next.js", "Google Maps API", "AWS Lambda@Edge", "WebSockets"]
-    },
-    {
-      id: 3,
-      name: "NCELC Enterprise Education Engine",
-      category: "Enterprise / CRM",
-      company: "Digital Insects Co.,Ltd",
-      timeline: "Apr 2026 – Jun 2026",
-      type: "School Management Platform & Dynamic Document System",
-      highlightMetric: "Automated Dynamic Report & Certificate Rendering",
-      shortDescription: "End-to-end school management system powering academic lifecycle tracking, grading workflows, and real-time document compilation.",
-      longDescription: `Architected a customized enterprise administrative portal to fully digitize student academic cycles.
+- Engineered resident invoice summary dashboards and automated monthly payment reminder workflows to reduce overdue collections.
+- Built smart facility booking modules with automated time-slot blocking and conflict prevention rules.
+- Designed clean, accessible administrative and resident-facing interfaces in Figma for seamless daily property operations.
+- Conducted end-to-end manual QA testing across billing calculations, booking edge cases, and role permissions.`,
+    role: "Lead Developer & Project Coordinator",
+    tags: ["Next.js", "TypeScript", "Node.js", "Tailwind CSS", "Figma"]
+  },
+  {
+    id: 3,
+    name: "New Home Realty & Dynamic Mapping Portal",
+    category: "Real Estate",
+    company: "Digital Insects Co.,Ltd",
+    timeline: "Jul 2024 – Nov 2025",
+    type: "High-Performance Property Search Engine",
+    link: "https://www.newhomerealty.com.mm/",
+    highlightMetric: "Lambda@Edge Masking & Server-Side Dynamic SSR",
+    shortDescription: "High-volume listing platform with live Google Maps integration, 360 virtual tours, and custom server-side rendering for bot dynamic masking.",
+    longDescription: `Engineered an advanced real estate discovery portal optimized for extreme SEO indexability and low latency map interactions.
 
 Key Engineering & Leadership Highlights:
-• Designed relational schema models to seamlessly track enrollments, dynamic batches, class schedules, and teacher allocations.
-• Developed server-side PDF generation engines to instantly compile official exam report cards, student ID cards, and certificates.
-• Spearheaded full UI/UX design in Figma, ensuring clean, role-based interfaces for administrators, teachers, and students.
-• Conducted manual QA flows for grading validation and daily attendance record edge cases.`,
-      role: "Lead Project Coordinator & Architect",
-      tags: ["Next.js", "TypeScript", "Node.js", "Tailwind CSS", "Figma"]
-    },
-    {
-      id: 4,
-      name: "Aung Thein Than Loyalty & Top-Up Platform",
-      category: "E-Commerce / FinTech",
-      company: "Digital Insects Co.,Ltd",
-      timeline: "Apr 2026 – May 2026",
-      type: "Mobile App & Real-Time Admin Dashboard",
-      highlightMetric: "Real-Time Point Ledger & Cross-Platform Sync",
-      shortDescription: "Loyalty point top-up ecosystem featuring a Flutter mobile app, real-time transaction backend, and intuitive admin portal.",
-      longDescription: `Managed cross-functional development to build a high-reliability point top-up and customer reward ecosystem.
+- Overcame indexing limitations by implementing Lambda@Edge request masking, bot detection, and custom URL rewriting at the CloudFront edge.
+- Built synchronized split-screen map navigation with dynamic pin plotting using custom Google Maps overlays.
+- Embedded real-time financial tools including mortgage and property tax calculation engines.
+- Modeled multi-tiered relational database schemes allowing deep inheritance across categories and sub-property types.`,
+    role: "Senior Frontend Lead & Solutions Architect",
+    tags: ["React.js", "Next.js", "Google Maps API", "AWS Lambda@Edge", "WebSockets"]
+  },
+  {
+    id: 4,
+    name: "Education & School Management Platforms",
+    category: "Education",
+    company: "Digital Insects Co.,Ltd",
+    timeline: "2024 – 2026",
+    type: "Multi-Institution School ERP & Academic Lifecycle Platform",
+    highlightMetric: "Education systems delivered across six institutions",
+    shortDescription: "School platforms supporting enrollment, academics, grading, schedules, and certificate generation across six institutions.",
+    longDescription: `Delivered customized academic management systems across NCELC, Edu-Pro, Mastery Path, AALS, School of Music, and May Japanese.
 
 Key Engineering & Leadership Highlights:
-• Authored UI/UX wireframes and final interactive prototypes in Figma, establishing core brand visual guidelines.
-• Engineered Node.js micro-services handling real-time point adjustments, transaction ledgers, and audit trails.
-• Managed junior developers, setting code standards, reviewing Pull Requests, and validating mobile/web integration flows.`,
-      role: "Lead Developer, UI/UX Designer & Project Coordinator",
-      tags: ["Node.js", "Express.js", "Flutter", "Figma", "REST APIs"]
-    },
-    {
-      id: 5,
-      name: "Money Exchange Management System",
-      category: "E-Commerce / FinTech",
-      company: "Digital Insects Co.,Ltd",
-      timeline: "Jan 2026 – Apr 2026",
-      type: "Transactional Financial Management Portal",
-      highlightMetric: "Audited Role-Based Transaction Security",
-      shortDescription: "Financial transaction platform auditing complex multi-party exchanges (Customer, Vendor, Sales, Purchases) with strict role access.",
-      longDescription: `Bridged high-fidelity UI/UX design with strict backend API security architecture for a currency exchange management platform.
+- Designed multi-branch academic workflows for enrollments, class schedules, and instructor allocations.
+- Developed server-side PDF generation engines to dynamically compile official exam report cards, student ID cards, and completion certificates.
+- Spearheaded UI/UX design in Figma for role-based portals serving administrators, teachers, and students.
+- Directed manual QA validation across grading formulas, multi-branch permissions, and attendance edge cases.`,
+    role: "Lead Project Coordinator & Architect",
+    tags: ["Next.js", "React.js", "TypeScript", "Node.js", "Tailwind CSS", "Figma"]
+  },
+  {
+    id: 5,
+    name: "Aung Thein Than Loyalty & Top-Up Platform",
+    category: "FinTech",
+    company: "Digital Insects Co.,Ltd",
+    timeline: "Apr 2026 – May 2026",
+    type: "Mobile App & Real-Time Admin Dashboard",
+    highlightMetric: "Real-Time Point Ledger & Cross-Platform Sync",
+    shortDescription: "Loyalty point top-up ecosystem featuring a Flutter mobile app, real-time transaction backend, and intuitive admin portal.",
+    longDescription: `Managed cross-functional development to build a high-reliability point top-up and customer reward ecosystem.
 
 Key Engineering & Leadership Highlights:
-• Designed scalable Figma component libraries for complex financial dashboards and data-dense tables.
-• Enforced bulletproof API workflows with granular permission boundaries for sensitivity tiers.
-• Spearheaded full manual QA engineering suite, stress-testing complex ledger balances and cross-currency exchange flows.`,
-      role: "Lead UI/UX Designer & QA Engineering Director",
-      tags: ["TypeScript", "React.js", "Laravel", "Figma", "QA Testing"]
-    },
-    {
-      id: 6,
-      name: "Interactive Live Streaming Platform",
-      category: "Live / Media",
-      company: "Digital Insects Co.,Ltd",
-      timeline: "Nov 2023 – Dec 2025",
-      type: "Twitch-Inspired Streaming & Communication Engine",
-      highlightMetric: "Low-Latency WebSocket Chat & Broadcaster Tools",
-      shortDescription: "Feature-rich live content platform supporting real-time chat feeds, dynamic subscriptions, and channel customization.",
-      longDescription: `Engineered low-latency streaming frontends designed to handle concurrent live interactions and real-time state sync.
+- Authored UI/UX wireframes and final interactive prototypes in Figma, establishing core brand visual guidelines.
+- Engineered Node.js micro-services handling real-time point adjustments, transaction ledgers, and audit trails.
+- Managed junior developers, setting code standards, reviewing Pull Requests, and validating mobile/web integration flows.`,
+    role: "Lead Developer, UI/UX Designer & Project Coordinator",
+    tags: ["Node.js", "Express.js", "Flutter", "Figma", "REST APIs"]
+  }
+];
 
-Key Engineering & Leadership Highlights:
-• Integrated WebSockets for instant, bi-directional viewer chat interactions without UI thread lag.
-• Built customizable streamer dashboards allowing real-time channel customization, subscriber tracking, and analytics.
-• Deployed micro-frontends onto AWS EC2 and S3 with CloudFront CDN for global video asset delivery.`,
-      role: "Senior Full-Stack Developer",
-      tags: ["React.js", "WebSockets", "Node.js", "AWS EC2/S3", "Tailwind CSS"]
-    }
-  ];
-
-  const categories = ['All', 'Enterprise / CRM', 'Real Estate & Maps', 'E-Commerce / FinTech', 'Live / Media'];
+  const categories = ['All', 'Enterprise', 'Real Estate', 'Education', 'FinTech'];
 
   const filteredProjects = activeTab === 'All' 
     ? projects 
@@ -260,7 +262,7 @@ Key Engineering & Leadership Highlights:
   };
 
   return (
-    <div className="min-h-screen bg-slate-950 text-slate-100 font-sans selection:bg-indigo-500 selection:text-white">
+    <div data-palette={palette} className="min-h-screen bg-slate-950 text-slate-100 font-sans selection:bg-indigo-500 selection:text-white">
       
       {/* Mobile-First Navigation Header */}
       <nav className="border-b border-slate-800/80 bg-slate-900/90 backdrop-blur-md sticky top-0 z-50">
@@ -276,6 +278,25 @@ Key Engineering & Leadership Highlights:
             <a href="#experience" className="text-slate-400 hover:text-indigo-400 transition whitespace-nowrap">Career</a>
             <a href="#projects" className="text-slate-400 hover:text-indigo-400 transition whitespace-nowrap">Work</a>
             <a href="#skills" className="text-slate-400 hover:text-indigo-400 transition whitespace-nowrap">Tech Stack</a>
+            <label className="flex items-center gap-2 whitespace-nowrap text-slate-400">
+              <span className="sr-only">Color palette</span>
+              <select
+                aria-label="Color palette"
+                value={palette}
+                onChange={(event) => {
+                  const nextPalette = event.target.value;
+                  if (nextPalette === 'indigo' || nextPalette === 'emerald' || nextPalette === 'rose') {
+                    setPalette(nextPalette);
+                    window.localStorage.setItem('portfolio-palette', nextPalette);
+                  }
+                }}
+                className="min-h-9 rounded-lg border border-slate-700 bg-slate-900 px-2 text-xs text-slate-200 outline-none transition focus:border-indigo-400"
+              >
+                <option value="indigo">Indigo</option>
+                <option value="emerald">Emerald</option>
+                <option value="rose">Rose</option>
+              </select>
+            </label>
           </div>
         </div>
       </nav>
@@ -289,7 +310,7 @@ Key Engineering & Leadership Highlights:
         
         <h1 className="text-3xl sm:text-5xl md:text-6xl font-extrabold tracking-tight text-white mb-4 sm:mb-6">
           Win Win Maw <br />
-          <span className="text-transparent bg-clip-text bg-gradient-to-r from-indigo-400 via-sky-400 to-teal-400">
+          <span className={`text-transparent bg-clip-text bg-gradient-to-r ${paletteGradients[palette]}`}>
             Lead Developer, Architect & Project Lead
           </span>
         </h1>
@@ -335,6 +356,19 @@ Key Engineering & Leadership Highlights:
             className="flex items-center justify-center gap-2 min-h-[44px] px-5 py-3 bg-slate-900 hover:bg-slate-800 text-white rounded-xl font-medium border border-slate-700 transition text-sm"
           >
             <GitBranch size={18} /> GitHub Profile
+          </a>
+          <a
+            href="mailto:mawinwinmaw4@gmail.com"
+            className="flex items-center justify-center gap-2 min-h-[44px] px-5 py-3 bg-slate-900 hover:bg-slate-800 text-white rounded-xl font-medium border border-slate-700 transition text-sm"
+          >
+            <Mail size={18} /> mawinwinmaw4@gmail.com
+          </a>
+          <a
+            href="/resume/WinWin_Maw_Resume.pdf"
+            download="WinWin_Maw_Resume.pdf"
+            className="flex items-center justify-center gap-2 min-h-[44px] px-5 py-3 bg-slate-900 hover:bg-slate-800 text-white rounded-xl font-medium border border-slate-700 transition text-sm"
+          >
+            <Download size={18} /> Download Resume
           </a>
         </div>
       </header>
@@ -402,14 +436,30 @@ Key Engineering & Leadership Highlights:
           </div>
         </section>
 
-        {/* Flagship Projects Section */}
+        {/* Selected Projects Section */}
         <section id="projects">
-          <div className="flex flex-col mb-6 border-b border-slate-800 pb-6 gap-4">
+          <div className="flex flex-col mb-6 border-b border-slate-800 pb-6 gap-5">
             <div>
               <h2 className="text-xl sm:text-2xl font-bold text-white mb-1 flex items-center gap-2">
-                <FolderGit2 className="text-indigo-400 shrink-0" size={22} /> Flagship Engineering Case Studies
+                <FolderGit2 className="text-indigo-400 shrink-0" size={22} /> Selected Projects
               </h2>
-              <p className="text-slate-400 text-xs sm:text-sm">Selected high-impact platforms out of 13+ engineered solutions.</p>
+              <p className="text-slate-400 text-xs sm:text-sm">A selection of platforms I helped design, build, and deliver at Digital Insects.</p>
+            </div>
+
+            <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 rounded-xl border border-emerald-500/20 bg-emerald-500/5 p-4">
+              <div className="flex items-start gap-3">
+                <span className="mt-1.5 h-2.5 w-2.5 shrink-0 rounded-full bg-emerald-400" aria-hidden="true" />
+                <div>
+                  <p className="text-sm font-semibold text-emerald-300">Open to remote roles and relocation</p>
+                  <p className="mt-1 text-xs text-slate-400">Interested in contributing to a new team or project.</p>
+                </div>
+              </div>
+              <a
+                href="mailto:mawinwinmaw4@gmail.com"
+                className="inline-flex min-h-[40px] items-center justify-center gap-2 self-start rounded-lg border border-emerald-500/30 px-3 py-2 text-xs font-semibold text-emerald-200 transition hover:bg-emerald-500/10 sm:self-auto"
+              >
+                <Mail size={14} /> Email me
+              </a>
             </div>
 
             {/* Touch-Friendly Horizontal Scroll Category Filter Tabs */}
