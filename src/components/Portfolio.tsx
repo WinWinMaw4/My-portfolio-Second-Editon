@@ -735,7 +735,7 @@ Key Engineering & Leadership Highlights:
         <button
           type="button"
           onClick={() => setIsChatOpen(true)}
-          className="fixed bottom-4 right-4 sm:bottom-6 sm:right-6 z-40 min-h-12 flex items-center gap-2 rounded-full bg-indigo-600 px-4 text-white shadow-lg transition hover:bg-indigo-500"
+          className="hidden fixed bottom-4 right-4 sm:bottom-6 sm:right-6 z-40 min-h-12 flex items-center gap-2 rounded-full bg-indigo-600 px-4 text-white shadow-lg transition hover:bg-indigo-500"
           aria-label="Ask AI about Win Win Maw"
         >
           <Bot size={20} />
