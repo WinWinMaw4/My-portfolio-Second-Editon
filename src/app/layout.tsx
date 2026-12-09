@@ -13,6 +13,7 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL("https://winwinmaw.netlify.app"),
   title: "Win Win Maw | Full-Stack Developer & Project Lead",
   description:
     "Explore Win Win Maw's portfolio of full-stack development, software architecture, UI/UX design, and engineering leadership work.",
@@ -35,12 +36,21 @@ export const metadata: Metadata = {
       "Portfolio of Win Win Maw, featuring full-stack development, software architecture, UI/UX design, and engineering leadership.",
     type: "profile",
     siteName: "Win Win Maw Portfolio",
+    images: [
+      {
+        url: "/mockup.png",
+        width: 2906,
+        height: 1594,
+        alt: "Win Win Maw portfolio preview",
+      },
+    ],
   },
   twitter: {
-    card: "summary",
+    card: "summary_large_image",
     title: "Win Win Maw | Full-Stack Developer & Project Lead",
     description:
       "Portfolio of Win Win Maw, featuring full-stack development, software architecture, UI/UX design, and engineering leadership.",
+    images: ["/mockup.png"],
   },
 };
 
