@@ -1,5 +1,6 @@
 'use client';
 
+import Image from 'next/image';
 import React, { useEffect, useState } from 'react';
 import { 
   GitBranch, 
@@ -28,6 +29,7 @@ interface ChatMessage {
 }
 
 type PortfolioPalette = 'indigo' | 'emerald' | 'rose';
+type PortfolioSection = 'about' | 'experience' | 'projects' | 'skills';
 
 interface ProjectItem {
   id: number;
@@ -50,8 +52,16 @@ const paletteGradients: Record<PortfolioPalette, string> = {
   rose: 'from-rose-400 via-pink-400 to-fuchsia-400',
 };
 
+const navigationItems: { id: PortfolioSection; label: string }[] = [
+  { id: 'about', label: 'About' },
+  { id: 'experience', label: 'Career' },
+  { id: 'projects', label: 'Work' },
+  { id: 'skills', label: 'Tech Stack' },
+];
+
 export default function Portfolio() {
   const [palette, setPalette] = useState<PortfolioPalette>('indigo');
+  const [activeSection, setActiveSection] = useState<PortfolioSection>('about');
   const [selectedProject, setSelectedProject] = useState<ProjectItem | null>(null);
   const [activeTab, setActiveTab] = useState<string>('All');
   const [isChatOpen, setIsChatOpen] = useState(false);
@@ -70,6 +80,54 @@ export default function Portfolio() {
     if (savedPalette === 'indigo' || savedPalette === 'emerald' || savedPalette === 'rose') {
       setPalette(savedPalette);
     }
+  }, []);
+
+  useEffect(() => {
+    if (!('IntersectionObserver' in window)) {
+      return;
+    }
+
+    const sectionIds = navigationItems.map(({ id }) => id);
+    const sectionObserver = new IntersectionObserver(
+      (entries) => {
+        const visibleSection = entries
+          .filter((entry) => entry.isIntersecting)
+          .sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top)[0];
+        const activeId = sectionIds.find((id) => id === visibleSection?.target.id);
+
+        if (activeId) {
+          setActiveSection(activeId);
+        }
+      },
+      { rootMargin: '-20% 0px -65% 0px' }
+    );
+
+    sectionIds.forEach((id) => {
+      const section = document.getElementById(id);
+      if (section) sectionObserver.observe(section);
+    });
+
+    const revealTargets = document.querySelectorAll<HTMLElement>('[data-reveal]');
+    const revealObserver = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('is-visible');
+            revealObserver.unobserve(entry.target);
+          }
+        });
+      },
+      { threshold: 0.01 }
+    );
+
+    revealTargets.forEach((target) => revealObserver.observe(target));
+    document.documentElement.classList.add('motion-ready');
+
+    return () => {
+      sectionObserver.disconnect();
+      revealObserver.disconnect();
+      document.documentElement.classList.remove('motion-ready');
+    };
   }, []);
 
   const skillCategories = [
@@ -273,11 +331,26 @@ Key Engineering & Leadership Highlights:
           </div>
           
           {/* Horizontal scrollable nav links for small screens */}
-          <div className="flex items-center gap-4 text-xs sm:text-sm font-medium overflow-x-auto no-scrollbar py-1">
-            <a href="#about" className="text-slate-400 hover:text-indigo-400 transition whitespace-nowrap">About</a>
-            <a href="#experience" className="text-slate-400 hover:text-indigo-400 transition whitespace-nowrap">Career</a>
-            <a href="#projects" className="text-slate-400 hover:text-indigo-400 transition whitespace-nowrap">Work</a>
-            <a href="#skills" className="text-slate-400 hover:text-indigo-400 transition whitespace-nowrap">Tech Stack</a>
+          <div className="flex items-center gap-1 text-xs sm:text-sm font-medium overflow-x-auto no-scrollbar py-1">
+            {navigationItems.map(({ id, label }) => {
+              const isActive = activeSection === id;
+
+              return (
+                <a
+                  key={id}
+                  href={`#${id}`}
+                  aria-current={isActive ? 'location' : undefined}
+                  className={`inline-flex min-h-9 items-center gap-1.5 whitespace-nowrap rounded-lg px-2 py-1.5 transition ${
+                    isActive
+                      ? 'bg-indigo-500/10 text-indigo-300'
+                      : 'text-slate-400 hover:bg-slate-800/70 hover:text-indigo-400'
+                  }`}
+                >
+                  {isActive && <span className="h-1.5 w-1.5 rounded-full bg-indigo-400" aria-hidden="true" />}
+                  {label}
+                </a>
+              );
+            })}
             <label className="flex items-center gap-2 whitespace-nowrap text-slate-400">
               <span className="sr-only">Color palette</span>
               <select
@@ -302,22 +375,37 @@ Key Engineering & Leadership Highlights:
       </nav>
 
       {/* Hero Section */}
-      <header id="about" className="max-w-6xl mx-auto px-4 sm:px-6 pt-10 sm:pt-20 pb-12 border-b border-slate-800/60">
+      <header id="about" data-reveal className="max-w-6xl mx-auto px-4 sm:px-6 pt-10 sm:pt-20 pb-12 border-b border-slate-800/60">
         <div className="inline-flex items-center gap-2 px-3 py-1.5 bg-indigo-500/10 text-indigo-400 rounded-full text-xs font-semibold mb-6 border border-indigo-500/20 leading-tight">
           <Sparkles size={14} className="shrink-0" /> 
           <span>Open for International Remote & Relocation Roles</span>
         </div>
         
-        <h1 className="text-3xl sm:text-5xl md:text-6xl font-extrabold tracking-tight text-white mb-4 sm:mb-6">
-          Win Win Maw <br />
-          <span className={`text-transparent bg-clip-text bg-gradient-to-r ${paletteGradients[palette]}`}>
-            Lead Developer, Architect & Project Lead
-          </span>
-        </h1>
-        
-        <p className="text-base sm:text-xl text-slate-300 font-normal max-w-3xl mb-8 leading-relaxed">
-          6 years of industrial software engineering experience spanning hands-on full-stack development (Next.js, React, Node, Laravel), Figma UI/UX design, AWS cloud deployments, end-to-end manual QA, and engineering team leadership.
-        </p>
+        <div className="grid items-center gap-6 md:grid-cols-[minmax(0,1fr)_220px] md:gap-10">
+          <div className="order-2 md:order-1">
+            <h1 className="text-3xl sm:text-5xl md:text-6xl font-extrabold tracking-tight text-white mb-4 sm:mb-6">
+              Win Win Maw <br />
+              <span className={`text-transparent bg-clip-text bg-gradient-to-r ${paletteGradients[palette]}`}>
+                Lead Developer, Architect & Project Lead
+              </span>
+            </h1>
+
+            <p className="text-base sm:text-xl text-slate-300 font-normal max-w-3xl leading-relaxed mb-10">
+              6 years of industrial software engineering experience spanning hands-on full-stack development (Next.js, React, Node, Laravel), Figma UI/UX design, AWS cloud deployments, end-to-end manual QA, and engineering team leadership.
+            </p>
+          </div>
+
+          <div className={`order-1 mx-auto rounded-full bg-gradient-to-br ${paletteGradients[palette]} p-1 shadow-xl shadow-indigo-950/30 md:order-2 md:mx-0`}>
+            <Image
+              src="/myimages/photo_2026-12-09%2022.57.57.jpeg"
+              alt="Win Win Maw"
+              width={691}
+              height={691}
+              priority
+              className="h-28 w-28 rounded-full object-cover ring-4 ring-slate-950 sm:h-36 sm:w-36 md:h-52 md:w-52"
+            />
+          </div>
+        </div>
 
         {/* Quick Highlights Grid - Single column on small mobile, 2 cols on mobile, 4 on desktop */}
         <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4 mb-8 sm:mb-10">
@@ -377,7 +465,7 @@ Key Engineering & Leadership Highlights:
       <main className="max-w-6xl mx-auto px-4 sm:px-6 py-12 sm:py-16 space-y-16 sm:space-y-20">
         
         {/* Career Progression Timeline */}
-        <section id="experience">
+        <section id="experience" data-reveal>
           <h2 className="text-xl sm:text-2xl font-bold text-white mb-1 flex items-center gap-2">
             <Terminal className="text-indigo-400 shrink-0" size={22} /> Career Growth & Leadership Path
           </h2>
@@ -437,7 +525,7 @@ Key Engineering & Leadership Highlights:
         </section>
 
         {/* Selected Projects Section */}
-        <section id="projects">
+        <section id="projects" data-reveal>
           <div className="flex flex-col mb-6 border-b border-slate-800 pb-6 gap-5">
             <div>
               <h2 className="text-xl sm:text-2xl font-bold text-white mb-1 flex items-center gap-2">
@@ -534,7 +622,7 @@ Key Engineering & Leadership Highlights:
         </section>
 
         {/* Technical Stack Grid */}
-        <section id="skills">
+        <section id="skills" data-reveal>
           <h2 className="text-xl sm:text-2xl font-bold text-white mb-1 flex items-center gap-2">
             <Cpu className="text-indigo-400 shrink-0" size={22} /> Technical Stack & Expertise
           </h2>
@@ -558,7 +646,7 @@ Key Engineering & Leadership Highlights:
         </section>
 
         {/* Education & Language Certifications */}
-        <section>
+        <section data-reveal>
           <h2 className="text-xl sm:text-2xl font-bold text-white mb-6 border-b border-slate-800 pb-3">
             Education & International Credentials
           </h2>
