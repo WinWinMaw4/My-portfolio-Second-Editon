@@ -30,7 +30,7 @@ interface ChatMessage {
 }
 
 type PortfolioPalette = 'indigo' | 'emerald' | 'rose';
-type PortfolioSection = 'about' | 'experience' | 'projects' | 'skills';
+type PortfolioSection = 'about' | 'experience' | 'projects' | 'leadership' | 'skills';
 
 interface ProjectItem {
   id: number;
@@ -57,6 +57,7 @@ const navigationItems: { id: PortfolioSection; label: string }[] = [
   { id: 'about', label: 'About' },
   { id: 'experience', label: 'Career' },
   { id: 'projects', label: 'Work' },
+  { id: 'leadership', label: 'Impact' },
   { id: 'skills', label: 'Tech Stack' },
 ];
 
@@ -133,20 +134,20 @@ export default function Portfolio() {
 
   const skillCategories = [
     { 
-      category: 'Core Frontend & Edge Architecture', 
-      items: ['Next.js (App Router SSR/SSG)', 'React.js', 'TypeScript', 'Tailwind CSS', 'Vite', 'Three.js (Learning)'] 
+      category: 'Frontend Engineering', 
+      items: ['Next.js (SSR / SSG)', 'React.js', 'TypeScript', 'Tailwind CSS', 'Responsive UI', 'Performance Optimization'] 
     },
     { 
-      category: 'Backend, API & Databases', 
-      items: ['Node.js & Express.js', 'Laravel (PHP)', 'WebSockets (Socket.io)', 'RESTful APIs', 'Sequelize ORM'] 
+      category: 'Full-Stack Development & Architecture', 
+      items: ['Node.js & Express.js', 'Laravel (PHP)', 'Backend Development & Maintenance', 'API Payload & Response Design', 'Database / Data Modeling', 'RESTful APIs & WebSockets'] 
     },
     { 
-      category: 'Cloud, Infrastructure & QA', 
-      items: ['AWS S3, Amplify & EC2', 'AWS Lambda@Edge & CloudFront', 'Cloudflare Turnstile', 'Manual & E2E QA Testing'] 
+      category: 'Cloud & Quality', 
+      items: ['AWS S3, Amplify & EC2', 'Lambda@Edge & CloudFront', 'Cloudflare Turnstile', 'Manual QA', 'E2E Testing', 'Secure Deployments'] 
     },
     { 
-      category: 'Design & Engineering Leadership', 
-      items: ['Figma / Adobe XD UI/UX Design', 'Technical Architecture', 'Team Mentorship & Coordination', 'Complex Project Management'] 
+      category: 'Architecture & Leadership', 
+      items: ['Figma / Adobe XD', 'Technical Architecture', 'Team Mentorship', 'Code Review', 'Project Coordination', 'Cross-Team Delivery'] 
     }
   ];
 
@@ -390,7 +391,7 @@ Key Engineering & Leadership Highlights:
           <div className="order-2 lg:order-1">
             <div className="inline-flex items-center gap-2 px-3 py-1.5 bg-indigo-500/10 text-indigo-300 rounded-full text-xs font-semibold mb-6 border border-indigo-500/20 leading-tight">
               <Sparkles size={14} className="shrink-0" />
-              <span>Open to remote roles & relocation</span>
+              <span>Open to international opportunities</span>
             </div>
 
             <p className="mb-3 text-[11px] font-semibold uppercase tracking-[0.24em] text-slate-400">
@@ -400,10 +401,10 @@ Key Engineering & Leadership Highlights:
               Win Win Maw<span className="text-indigo-400">.</span>
             </h1>
             <p className={`mb-5 text-xl sm:text-2xl font-semibold tracking-tight text-transparent bg-clip-text bg-gradient-to-r ${paletteGradients[palette]}`}>
-              Senior Frontend Developer & Technical Project Lead
+              Full-Stack Engineer · Team & Technical Lead
             </p>
             <p className="text-base sm:text-lg text-slate-300 font-normal max-w-2xl leading-relaxed mb-4">
-              I lead the delivery of web and mobile products, from frontend architecture and UI/UX through team coordination, QA, and release. My work spans real estate, education, and fintech, using React, Next.js, TypeScript, and Node.js.
+              I build and maintain products across frontend and backend, lead engineering teams, and work directly with clients from requirements through delivery and ongoing support. My experience spans React, Next.js, backend services, APIs, databases, and cloud infrastructure across real estate, education, and fintech.
             </p>
           </div>
 
@@ -426,8 +427,8 @@ Key Engineering & Leadership Highlights:
         {/* Quick Highlights Grid - Single column on small mobile, 2 cols on mobile, 4 on desktop */}
         <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4 mb-8 sm:mb-10">
           <div className="stat-card p-3.5 sm:p-4 bg-slate-900/60 rounded-xl border border-slate-800">
-            <div className="text-xl sm:text-2xl font-bold text-indigo-400">5+ Years</div>
-            <div className="text-xs text-slate-400 mt-0.5">IT Experience</div>
+            <div className="text-xl sm:text-2xl font-bold text-indigo-400">6 Years</div>
+            <div className="text-xs text-slate-400 mt-0.5">Engineering Growth</div>
           </div>
           <div className="stat-card p-3.5 sm:p-4 bg-slate-900/60 rounded-xl border border-slate-800">
             <div className="text-xl sm:text-2xl font-bold text-teal-400">Next.js & React</div>
@@ -505,13 +506,15 @@ Key Engineering & Leadership Highlights:
                   <span className="self-start text-[11px] px-2.5 py-0.5 bg-indigo-500/10 text-indigo-400 rounded-full border border-indigo-500/20 font-mono">Sep 2024 – Present</span>
                 </div>
                 <p className="text-slate-300 text-xs sm:text-sm leading-relaxed mb-3">
-                  Directing engineering team initiatives, conducting end-to-end manual QA flow testing, orchestrating AWS cloud deployments (S3, Amplify, EC2), and mentoring junior developers on system design.
+                  Leading the engineering team, coordinating directly with clients, maintaining and improving delivered systems, conducting end-to-end manual QA, managing AWS deployments (S3, Amplify, EC2), and mentoring developers on system design.
                 </p>
                 <div className="flex flex-wrap gap-2 text-[11px] sm:text-xs text-slate-400 font-mono">
                   <span>• System Architecture</span>
                   <span>• Manual QA Lifecycle</span>
                   <span>• AWS Cloud</span>
                   <span>• Team Mentorship</span>
+                  <span>• Client Communication</span>
+                  <span>• Ongoing Maintenance</span>
                 </div>
               </div>
             </div>
@@ -613,6 +616,9 @@ Key Engineering & Leadership Highlights:
                     {project.name}
                   </h3>
                   <p className="text-xs text-indigo-400/90 font-medium mb-3">{project.role}</p>
+                  <p className="mb-3 text-[10px] font-mono text-slate-400">
+                    <span className="mr-1.5 text-slate-500">Solution:</span>{project.type}
+                  </p>
 
                   <div className="mb-4 p-2.5 bg-slate-950/60 rounded-lg border border-slate-800 text-xs text-emerald-400 font-mono leading-snug">
                     ✦ {project.highlightMetric}
@@ -644,12 +650,56 @@ Key Engineering & Leadership Highlights:
           </div>
         </section>
 
+        {/* Engineering Leadership & Impact */}
+        <section id="leadership" data-reveal>
+          <h2 className="text-xl sm:text-2xl font-bold text-white mb-1 flex items-center gap-2">
+            <Award className="text-indigo-400 shrink-0" size={22} /> Engineering Leadership & Impact
+          </h2>
+          <p className="text-slate-400 text-xs sm:text-sm mb-6 sm:mb-8">
+            Full-stack engineering, team leadership, client collaboration, and long-term product ownership.
+          </p>
+
+          <div className="grid sm:grid-cols-2 gap-4 sm:gap-6">
+            <article className="p-5 sm:p-6 bg-slate-900/40 rounded-xl border border-slate-800/80">
+              <Cpu className="mb-3 text-indigo-400" size={24} />
+              <h3 className="text-base sm:text-lg font-bold text-white mb-2">Frontend & Backend Engineering</h3>
+              <p className="text-slate-300 text-xs sm:text-sm leading-relaxed">
+                Builds product features across React and Next.js interfaces, backend services, API integrations, and data models, and maintains systems after release.
+              </p>
+            </article>
+
+            <article className="p-5 sm:p-6 bg-slate-900/40 rounded-xl border border-slate-800/80">
+              <Terminal className="mb-3 text-indigo-400" size={24} />
+              <h3 className="text-base sm:text-lg font-bold text-white mb-2">Technical Direction & Quality</h3>
+              <p className="text-slate-300 text-xs sm:text-sm leading-relaxed">
+                Guides technology and architecture decisions, API payload and response design, database schemas, QA practices, cloud deployments, and maintainable delivery.
+              </p>
+            </article>
+
+            <article className="p-5 sm:p-6 bg-slate-900/40 rounded-xl border border-slate-800/80">
+              <Bot className="mb-3 text-indigo-400" size={24} />
+              <h3 className="text-base sm:text-lg font-bold text-white mb-2">Team Leadership & Mentorship</h3>
+              <p className="text-slate-300 text-xs sm:text-sm leading-relaxed">
+                Leads and mentors the engineering team through code reviews, implementation guidance, system-design discussions, clear standards, and ongoing technical feedback.
+              </p>
+            </article>
+
+            <article className="p-5 sm:p-6 bg-slate-900/40 rounded-xl border border-slate-800/80">
+              <Layers className="mb-3 text-indigo-400" size={24} />
+              <h3 className="text-base sm:text-lg font-bold text-white mb-2">Client Communication & Product Ownership</h3>
+              <p className="text-slate-300 text-xs sm:text-sm leading-relaxed">
+                Works directly with clients to clarify requirements, communicate progress, coordinate releases, and handle ongoing maintenance so products remain reliable after launch.
+              </p>
+            </article>
+          </div>
+        </section>
+
         {/* Technical Stack Grid */}
         <section id="skills" data-reveal>
           <h2 className="text-xl sm:text-2xl font-bold text-white mb-1 flex items-center gap-2">
             <Cpu className="text-indigo-400 shrink-0" size={22} /> Technical Stack & Expertise
           </h2>
-          <p className="text-slate-400 text-xs sm:text-sm mb-6 sm:mb-8">Modern full-stack technologies, design tools, and infrastructure practices.</p>
+          <p className="text-slate-400 text-xs sm:text-sm mb-6 sm:mb-8">Full-stack technologies and practices across frontend, backend, cloud, quality, and team leadership.</p>
 
           <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6">
             {skillCategories.map((group) => (
