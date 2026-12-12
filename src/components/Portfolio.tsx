@@ -468,11 +468,18 @@ Key Engineering & Leadership Highlights:
             <Mail size={18} /> mawinwinmaw4@gmail.com
           </a>
           <a
-            href="/resume/WinWin_Maw_Resume.pdf"
-            download="WinWin_Maw_Resume.pdf"
+            href="/resume/WinWin_Maw_Senior_Frontend.pdf"
+            download="WinWin_Maw_Senior_Frontend.pdf"
             className="flex items-center justify-center gap-2 min-h-[44px] px-5 py-3 bg-slate-900 hover:bg-slate-800 text-white rounded-xl font-medium border border-slate-700 transition text-sm"
           >
-            <Download size={18} /> Download Resume
+            <Download size={18} /> Senior Frontend Resume
+          </a>
+          <a
+            href="/resume/WinWin_Maw_FullStack_Lead.pdf"
+            download="WinWin_Maw_FullStack_Lead.pdf"
+            className="flex items-center justify-center gap-2 min-h-[44px] px-5 py-3 bg-slate-900 hover:bg-slate-800 text-white rounded-xl font-medium border border-slate-700 transition text-sm"
+          >
+            <Download size={18} /> Full Stack Lead Resume
           </a>
         </div>
       </header>
