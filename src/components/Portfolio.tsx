@@ -503,7 +503,7 @@ Key Engineering & Leadership Highlights:
               <div className="bg-slate-900/40 p-4 sm:p-5 rounded-xl border border-slate-800/80">
                 <div className="flex flex-col sm:flex-row sm:justify-between sm:items-start gap-1 sm:gap-2 mb-2">
                   <h3 className="text-base sm:text-lg font-bold text-white">Lead Project Coordinator, Manager & Mentor</h3>
-                  <span className="self-start text-[11px] px-2.5 py-0.5 bg-indigo-500/10 text-indigo-400 rounded-full border border-indigo-500/20 font-mono">Sep 2024 – Present</span>
+                  <span className="self-start text-[11px] px-2.5 py-0.5 bg-indigo-500/10 text-indigo-400 rounded-full border border-indigo-500/20 font-mono">July 2025 – Dec 2026</span>
                 </div>
                 <p className="text-slate-300 text-xs sm:text-sm leading-relaxed mb-3">
                   Leading the engineering team, coordinating directly with clients, maintaining and improving delivered systems, conducting end-to-end manual QA, managing AWS deployments (S3, Amplify, EC2), and mentoring developers on system design.
@@ -525,7 +525,7 @@ Key Engineering & Leadership Highlights:
               <div className="bg-slate-900/40 p-4 sm:p-5 rounded-xl border border-slate-800/80">
                 <div className="flex flex-col sm:flex-row sm:justify-between sm:items-start gap-1 sm:gap-2 mb-2">
                   <h3 className="text-base sm:text-lg font-bold text-white">Senior Frontend Developer & UI/UX Specialist</h3>
-                  <span className="self-start text-[11px] px-2.5 py-0.5 bg-slate-800 text-slate-400 rounded-full font-mono">Sep 2024 – Jul 2025</span>
+                  <span className="self-start text-[11px] px-2.5 py-0.5 bg-slate-800 text-slate-400 rounded-full font-mono">Sep 2024 – Jun 2025</span>
                 </div>
                 <p className="text-slate-300 text-xs sm:text-sm leading-relaxed">
                   Engineered modular Next.js / React interfaces, translated Figma/Adobe XD designs into pixel-perfect frontend code, and optimized web performance.
