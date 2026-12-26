@@ -538,7 +538,7 @@ Key Engineering & Leadership Highlights:
               <span className="absolute -left-[21px] sm:-left-[31px] top-1.5 h-3.5 w-3.5 sm:h-4 sm:w-4 rounded-full bg-slate-700 border-4 border-slate-950"></span>
               <div className="bg-slate-900/40 p-4 sm:p-5 rounded-xl border border-slate-800/80">
                 <div className="flex flex-col sm:flex-row sm:justify-between sm:items-start gap-1 sm:gap-2 mb-2">
-                  <h3 className="text-base sm:text-lg font-bold text-white">Full-Stack Developer (React & Laravel)</h3>
+                  <h3 className="text-base sm:text-lg font-bold text-white">Full-Stack Developer (React, Next.js, Laravel, Node.js)</h3>
                   <span className="self-start text-[11px] px-2.5 py-0.5 bg-slate-800 text-slate-400 rounded-full font-mono">Sep 2022 – Aug 2024</span>
                 </div>
                 <p className="text-slate-300 text-xs sm:text-sm leading-relaxed">
