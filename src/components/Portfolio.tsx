@@ -427,7 +427,7 @@ Key Engineering & Leadership Highlights:
         {/* Quick Highlights Grid - Single column on small mobile, 2 cols on mobile, 4 on desktop */}
         <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4 mb-8 sm:mb-10">
           <div className="stat-card p-3.5 sm:p-4 bg-slate-900/60 rounded-xl border border-slate-800">
-            <div className="text-xl sm:text-2xl font-bold text-indigo-400">6 Years</div>
+            <div className="text-xl sm:text-2xl font-bold text-indigo-400">4+ Years</div>
             <div className="text-xs text-slate-400 mt-0.5">Engineering Growth</div>
           </div>
           <div className="stat-card p-3.5 sm:p-4 bg-slate-900/60 rounded-xl border border-slate-800">
